@@ -1,4 +1,3 @@
-
 <nav class="fixed top-0 inset-x-0 z-[20000] w-full bg-[#0b1329] text-white border-b border-slate-800 font-sans">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -103,11 +102,11 @@
         </a>
 
         <!-- MOBILE / TABLET DROPDOWN -->
-        <details class="relative lg:hidden">
+        <details id="mobile-menu" class="relative lg:hidden">
 
           <summary
             aria-label="Open navigation menu"
-            class="list-none cursor-pointer w-10 h-10 bg-[#162032] hover:bg-blue-600 rounded-xl flex items-center justify-center border border-slate-700/60"
+            class="list-none cursor-pointer w-10 h-10 bg-[#162032] hover:bg-blue-600 rounded-xl flex items-center justify-center border border-slate-700/60 [&::-webkit-details-marker]:hidden"
           >
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -116,7 +115,7 @@
           </summary>
 
           <!-- DROPDOWN CONTENT -->
-          <div class="absolute right-0 top-14 w-64 sm:w-72 bg-[#111c35] border border-slate-700 rounded-2xl shadow-2xl p-3 z-[20001]">
+          <div class="absolute right-0 top-14 w-64 sm:w-72 max-h-[75vh] overflow-y-auto bg-[#111c35] border border-slate-700 rounded-2xl shadow-2xl p-3 z-[20001]">
 
             <p class="text-xs uppercase tracking-widest text-gray-400 px-3 py-2">
               Navigation Menu
@@ -172,3 +171,23 @@
 
 <!-- SPACING FOR FIXED NAVBAR -->
 <div class="h-20"></div>
+
+<!-- Close dropdown when clicking outside / on a link / resizing to desktop -->
+<script>
+  (function () {
+    var menu = document.getElementById("mobile-menu");
+    if (!menu) return;
+
+    document.addEventListener("click", function (e) {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+
+    menu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () { menu.open = false; });
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth >= 1024) menu.open = false;
+    });
+  })();
+</script>
