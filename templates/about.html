@@ -1,0 +1,79 @@
+{% extends 'homepage.html'%}
+
+{% block title %}
+    About page
+{% endblock %}
+
+{% block content %}
+    <div class="min-h-screen bg-[#070b14] text-slate-100 py-16 px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
+  <div class="max-w-6xl mx-auto w-full">
+
+    <!-- Header / Story Intro -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="block text-xs font-bold tracking-[0.2em] uppercase text-blue-500 mb-3">
+        OUR STORY
+      </span>
+      
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-6">
+        Engineered for Hardware Enthusiasts
+      </h1>
+      
+      <p class="text-base sm:text-lg text-slate-400 leading-relaxed">
+        Founded in 2020, Computer store was built on a simple promise: providing creators, gamers, and software engineers with hand-tested, uncompromised computing power and audio precision.
+      </p>
+    </div>
+
+    <!-- 3 Feature Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Card 1: 3-Year Tech Warranty -->
+      <div class="bg-[#0f1623] border border-slate-800/80 rounded-2xl p-8 text-center flex flex-col items-center shadow-lg hover:border-slate-700/80 transition">
+        <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center mb-6">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-3">
+          3-Year Tech Warranty
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Every desktop PC and laptop undergoes 48-hour burn-in stress tests before dispatch.
+        </p>
+      </div>
+
+      <!-- Card 2: Express Global Shipping -->
+      <div class="bg-[#0f1623] border border-slate-800/80 rounded-2xl p-8 text-center flex flex-col items-center shadow-lg hover:border-slate-700/80 transition">
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-6">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+            <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1v-5a1 1 0 00-.293-.707l-2-2A1 1 0 0015 7h-1z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-3">
+          Express Global Shipping
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Insured express delivery directly to your doorstep with real-time GPS tracking.
+        </p>
+      </div>
+
+      <!-- Card 3: 24/7 Expert Support -->
+      <div class="bg-[#0f1623] border border-slate-800/80 rounded-2xl p-8 text-center flex flex-col items-center shadow-lg hover:border-slate-700/80 transition">
+        <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-6">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-2 0c0 .993-.241 1.929-.668 2.754l-1.524-1.525a3.997 3.997 0 00.078-2.183l1.562-1.562C15.802 8.249 16 9.1 16 10zm-5.165 3.913l1.58 1.58A5.98 5.98 0 0110 16a5.976 5.976 0 01-2.516-.552l1.562-1.562a4.006 4.006 0 001.789.027zm-4.677-2.796a4.002 4.002 0 01-.041-2.08l-.08.08-1.53-1.533A5.98 5.98 0 004 10c0 .954.223 1.856.619 2.657l1.54-1.54zm1.088-6.45A5.974 5.974 0 0110 4c.954 0 1.856.223 2.657.619l-1.54 1.54a4.002 4.002 0 00-2.346.033L7.246 4.668zM12 10a2 2 0 11-4 0 2 2 0 014 0z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-3">
+          24/7 Expert Support
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Direct access to hardware engineers for troubleshooting and custom configurations.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+{%  endblock %}

@@ -1,0 +1,323 @@
+{% extends 'homepage.html' %}
+
+{% block title %}
+    Checkout
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-[#070b14] text-slate-100 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    
+    <!-- Page Heading -->
+    <h1 class="text-3xl font-extrabold tracking-tight text-white mb-8">
+      Checkout
+    </h1>
+
+    <form id="checkout-form" method="POST" action="{% url 'checkout' %}" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {% csrf_token %}
+
+
+      <input type="hidden" name="cart_data" id="cart_data_input">
+      <input type="hidden" name="subtotal" id="subtotal_input">
+      <input type="hidden" name="tax" id="tax_input">
+      <input type="hidden" name="total" id="total_input">
+
+
+      <div class="lg:col-span-8 space-y-6">
+        
+        <!-- 1. Shipping Address Card -->
+        <div class="bg-[#0f1623] border border-slate-800/80 rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">
+              1
+            </span>
+            <h2 class="text-lg font-bold text-white">Shipping Address</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- First Name -->
+            <div>
+              <label for="first_name" class="block text-xs font-medium text-slate-400 mb-2">First Name</label>
+              <input 
+                type="text" 
+                id="first_name" 
+                name="first_name" 
+                value="{{ user.first_name|default:'' }}" 
+                required
+                class="w-full bg-[#161f30] border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
+              >
+            </div>
+
+            <!-- Last Name -->
+            <div>
+              <label for="last_name" class="block text-xs font-medium text-slate-400 mb-2">Last Name</label>
+              <input 
+                type="text" 
+                id="last_name" 
+                name="last_name" 
+                value="{{ user.last_name|default:'' }}" 
+                required
+                class="w-full bg-[#161f30] border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
+              >
+            </div>
+
+            <!-- Street Address -->
+            <div class="sm:col-span-2">
+              <label for="street_address" class="block text-xs font-medium text-slate-400 mb-2">Street Address</label>
+              <input 
+                type="text" 
+                id="street_address" 
+                name="street_address" 
+                required
+                class="w-full bg-[#161f30] border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
+              >
+            </div>
+
+            <!-- City -->
+            <div>
+              <label for="city" class="block text-xs font-medium text-slate-400 mb-2">City</label>
+              <input 
+                type="text" 
+                id="city" 
+                name="city" 
+                required
+                class="w-full bg-[#161f30] border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
+              >
+            </div>
+
+            <!-- Postal Code -->
+            <div>
+              <label for="postal_code" class="block text-xs font-medium text-slate-400 mb-2">Postal Code</label>
+              <input 
+                type="text" 
+                id="postal_code" 
+                name="postal_code" 
+                required
+                class="w-full bg-[#161f30] border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Payment Method Card -->
+        <div class="bg-[#0f1623] border border-slate-800/80 rounded-2xl p-6 sm:p-8 shadow-lg">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">
+              2
+            </span>
+            <h2 class="text-lg font-bold text-white">Payment Method</h2>
+          </div>
+
+          <input type="hidden" name="payment_method" id="payment_method_input" value="credit_card">
+
+          <!-- Payment Option Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <!-- Credit Card Option -->
+            <button 
+              type="button" 
+              onclick="selectPayment('credit_card', this)"
+              class="payment-btn flex flex-col items-center justify-center py-5 px-4 rounded-xl border-2 border-blue-600 bg-[#131e36] text-white transition cursor-pointer"
+            >
+              <svg class="w-6 h-6 text-blue-500 mb-2" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"/>
+                <path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clip-rule="evenodd"/>
+              </svg>
+              <span class="text-xs font-bold">Credit Card</span>
+            </button>
+
+            <!-- PayPal Option -->
+            <button 
+              type="button" 
+              onclick="selectPayment('paypal', this)"
+              class="payment-btn flex flex-col items-center justify-center py-5 px-4 rounded-xl border border-slate-800 bg-[#161f30] text-slate-300 hover:border-slate-700 transition cursor-pointer"
+            >
+              <svg class="w-6 h-6 text-blue-400 mb-2" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.382 5.474 0 5.998 0h7.46c2.57 0 4.578.543 5.69 1.81 1.01 1.15 1.304 2.42 1.012 4.287-.023.143-.047.288-.077.437-.983 5.05-4.349 6.797-8.647 6.797h-2.19c-.524 0-.968.382-1.05.9l-1.12 7.106z"/>
+              </svg>
+              <span class="text-xs font-bold">PayPal</span>
+            </button>
+
+            <!-- Cash on Delivery Option -->
+            <button 
+              type="button" 
+              onclick="selectPayment('cod', this)"
+              class="payment-btn flex flex-col items-center justify-center py-5 px-4 rounded-xl border border-slate-800 bg-[#161f30] text-slate-300 hover:border-slate-700 transition cursor-pointer"
+            >
+              <svg class="w-6 h-6 text-emerald-400 mb-2" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+                <path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1v-5a1 1 0 00-.293-.707l-2-2A1 1 0 0015 7h-1z"/>
+              </svg>
+              <span class="text-xs font-bold">Cash on Delivery</span>
+            </button>
+          </div>
+
+          <!-- Credit Card Inputs -->
+          <div id="credit-card-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="sm:col-span-2">
+              <label for="card_number" class="block text-xs font-medium text-slate-400 mb-2">Card Number</label>
+              <input 
+                type="text" 
+                id="card_number" 
+                name="card_number" 
+                placeholder="4532 •••• •••• 8921" 
+                class="w-full bg-[#161f30] border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
+              >
+            </div>
+
+            <div>
+              <label for="expiry_date" class="block text-xs font-medium text-slate-400 mb-2">Expiry Date</label>
+              <input 
+                type="text" 
+                id="expiry_date" 
+                name="expiry_date" 
+                placeholder="08 / 28" 
+                class="w-full bg-[#161f30] border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
+              >
+            </div>
+
+            <div>
+              <label for="cvc_code" class="block text-xs font-medium text-slate-400 mb-2">CVC Code</label>
+              <input 
+                type="text" 
+                id="cvc_code" 
+                name="cvc_code" 
+                placeholder="382" 
+                class="w-full bg-[#161f30] border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"
+              >
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Review Order Summary Card (4 cols) -->
+      <div class="lg:col-span-4">
+        <div class="bg-[#0f1623] border border-slate-800/80 rounded-2xl p-6 shadow-lg">
+          <h2 class="text-lg font-bold text-white pb-4 border-b border-slate-800">
+            Review Order
+          </h2>
+
+          <div id="checkout-items-list" class="py-4 space-y-3 border-b border-slate-800 text-sm">
+          </div>
+
+          <!-- Totals Breakdown -->
+          <div class="py-4 space-y-3 text-sm">
+            <div class="flex justify-between items-center text-slate-400">
+              <span>Subtotal</span>
+              <span id="checkout-subtotal" class="font-semibold text-white">$0.00</span>
+            </div>
+            
+            <div class="flex justify-between items-center text-slate-400">
+              <span>Tax (8%)</span>
+              <span id="checkout-tax" class="font-semibold text-white">$0.00</span>
+            </div>
+
+            <div class="flex justify-between items-center pt-2">
+              <span class="text-base font-bold text-white">Order Total</span>
+              <span id="checkout-total" class="text-xl font-extrabold text-blue-500">$0.00</span>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button 
+            type="submit" 
+            id="place-order-btn"
+            class="mt-4 w-full bg-[#10b981] hover:bg-[#059669] text-white font-bold text-sm py-3.5 px-4 rounded-xl transition shadow-lg shadow-emerald-600/20 cursor-pointer"
+          >
+            Place Order & Pay
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script>
+  const CART_KEY = 'shopping_cart';
+
+  function cleanPrice(val) {
+    if (typeof val === 'number') return val;
+    if (!val) return 0;
+    return parseFloat(String(val).replace(/[^0-9.-]+/g, '')) || 0;
+  }
+
+  function renderCheckoutOrder() {
+    let items = [];
+    try {
+      items = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    } catch (e) {
+      items = [];
+    }
+
+    const itemsContainer = document.getElementById('checkout-items-list');
+    const submitBtn = document.getElementById('place-order-btn');
+
+    if (items.length === 0) {
+      itemsContainer.innerHTML = `<p class="text-slate-400 text-center py-2">No items in cart.</p>`;
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      return;
+    }
+
+    let subtotal = 0;
+
+    itemsContainer.innerHTML = items.map(item => {
+      const price = cleanPrice(item.price);
+      const qty = parseInt(item.qty) || 1;
+      const lineTotal = price * qty;
+      subtotal += lineTotal;
+
+      return `
+        <div class="flex justify-between items-start gap-3 text-slate-300">
+          <div>
+            <p class="font-medium text-white">${item.name} <span class="text-blue-400 font-semibold">(x${qty})</span></p>
+            <span class="text-[11px] uppercase text-slate-500">${item.category || 'General'}</span>
+          </div>
+          <span class="font-bold text-white shrink-0">$${lineTotal.toFixed(2)}</span>
+        </div>
+      `;
+    }).join('');
+
+    const tax = subtotal * 0.08;
+    const total = subtotal + tax;
+
+
+    document.getElementById('checkout-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+    document.getElementById('checkout-tax').textContent = `$${tax.toFixed(2)}`;
+    document.getElementById('checkout-total').textContent = `$${total.toFixed(2)}`;
+
+    document.getElementById('cart_data_input').value = JSON.stringify(items);
+    document.getElementById('subtotal_input').value = subtotal.toFixed(2);
+    document.getElementById('tax_input').value = tax.toFixed(2);
+    document.getElementById('total_input').value = total.toFixed(2);
+  }
+
+  function selectPayment(method, activeBtn) {
+    document.getElementById('payment_method_input').value = method;
+    
+    document.querySelectorAll('.payment-btn').forEach(btn => {
+      btn.classList.remove('border-2', 'border-blue-600', 'bg-[#131e36]', 'text-white');
+      btn.classList.add('border', 'border-slate-800', 'bg-[#161f30]', 'text-slate-300');
+    });
+
+    activeBtn.classList.remove('border', 'border-slate-800', 'bg-[#161f30]', 'text-slate-300');
+    activeBtn.classList.add('border-2', 'border-blue-600', 'bg-[#131e36]', 'text-white');
+
+    const cardFields = document.getElementById('credit-card-fields');
+    if (method === 'credit_card') {
+      cardFields.classList.remove('hidden');
+    } else {
+      cardFields.classList.add('hidden');
+    }
+  }
+
+
+  document.getElementById('checkout-form').addEventListener('submit', function() {
+    localStorage.removeItem(CART_KEY);
+  });
+
+
+  renderCheckoutOrder();
+</script>
+{% endblock %}

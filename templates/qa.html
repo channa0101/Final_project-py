@@ -1,0 +1,96 @@
+{% extends 'homepage.html'%}
+
+{% block title %}
+    About page
+{% endblock %}
+
+{% block content %}
+  <div class="min-h-screen bg-[#070b14] text-slate-100 py-16 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-3xl mx-auto">
+
+    <!-- Header Section -->
+    <div class="text-center mb-6">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
+        Frequently Asked Questions
+      </h1>
+      <p class="text-sm text-slate-400">
+        Find quick answers to common questions regarding warranties, shipping, and returns.
+      </p>
+    </div>
+
+    <!-- Accordion List -->
+    <div class="space-y-4">
+
+      <!-- FAQ Item 1 -->
+      <div class="bg-[#0f1623] border border-slate-800/80 rounded-2xl overflow-hidden transition hover:border-slate-700/80">
+        <button 
+          type="button" 
+          onclick="toggleFaq(this)"
+          class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+        >
+          <span class="font-bold text-sm sm:text-base text-white">
+            What is your return policy?
+          </span>
+          <svg class="faq-icon w-4 h-4 text-slate-400 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="faq-answer hidden px-6 pb-5 pt-1 text-sm text-slate-400 leading-relaxed border-t border-slate-800/60">
+          We offer a hassle-free 30-day return policy on all laptops, custom desktop PCs, and audio accessories. Items must be returned in their original packaging with all included cables and accessories for a full refund or exchange.
+        </div>
+      </div>
+
+      <!-- FAQ Item 2 -->
+      <div class="bg-[#0f1623] border border-slate-800/80 rounded-2xl overflow-hidden transition hover:border-slate-700/80">
+        <button 
+          type="button" 
+          onclick="toggleFaq(this)"
+          class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+        >
+          <span class="font-bold text-sm sm:text-base text-white">
+            Do gaming desktops come pre-installed with Windows?
+          </span>
+          <svg class="faq-icon w-4 h-4 text-slate-400 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="faq-answer hidden px-6 pb-5 pt-1 text-sm text-slate-400 leading-relaxed border-t border-slate-800/60">
+          Yes! Every pre-built and custom desktop PC ships with an activated copy of Windows 11 Pro, along with the latest motherboard BIOS updates, GPU drivers, and zero third-party bloatware.
+        </div>
+      </div>
+
+      <!-- FAQ Item 3 -->
+      <div class="bg-[#0f1623] border border-slate-800/80 rounded-2xl overflow-hidden transition hover:border-slate-700/80">
+        <button 
+          type="button" 
+          onclick="toggleFaq(this)"
+          class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none"
+        >
+          <span class="font-bold text-sm sm:text-base text-white">
+            How long does shipping take?
+          </span>
+          <svg class="faq-icon w-4 h-4 text-slate-400 transition-transform duration-200 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="faq-answer hidden px-6 pb-5 pt-1 text-sm text-slate-400 leading-relaxed border-t border-slate-800/60">
+          In-stock laptops and headphones dispatch within 24 hours and arrive in 2–4 business days via insured express courier. Custom-built desktop PCs undergo a 48-hour stress test and ship within 3–5 business days.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- Accordion Toggle Script -->
+<script>
+  function toggleFaq(button) {
+    const answer = button.nextElementSibling;
+    const icon = button.querySelector('.faq-icon');
+
+    answer.classList.toggle('hidden');
+    icon.classList.toggle('rotate-180');
+  }
+</script>
+{% endblock content %}

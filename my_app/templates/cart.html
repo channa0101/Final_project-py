@@ -1,0 +1,194 @@
+{% extends 'homepage.html' %}
+
+{% block title %}
+    Shopping Cart
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 mb-16 text-slate-100">
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+    <h1 class="text-3xl font-extrabold text-white">Your Shopping Cart</h1>
+    <button
+      type="button"
+      onclick="clearCart()"
+      class="text-sm font-semibold text-red-400 hover:text-red-300 border border-red-500/30 bg-red-500/10 px-4 py-2 rounded-xl transition cursor-pointer"
+    >
+      Clear Cart
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+    <div id="cart-items-list" class="lg:col-span-8 space-y-4"></div>
+
+
+    <div class="lg:col-span-4 bg-gray-900 border border-gray-800 rounded-2xl p-6 shadow-lg">
+      <h2 class="text-lg font-bold text-white pb-4 border-b border-gray-800">Order Summary</h2>
+
+      <div class="py-4 space-y-3 text-sm">
+        <div class="flex justify-between text-gray-400">
+          <span>Total Items</span>
+          <span id="summary-qty" class="font-semibold text-white">0</span>
+        </div>
+        <div class="flex justify-between text-gray-400">
+          <span>Subtotal</span>
+          <span id="summary-subtotal" class="font-semibold text-white">$0.00</span>
+        </div>
+        <div class="flex justify-between text-gray-400">
+          <span>Tax (8%)</span>
+          <span id="summary-tax" class="font-semibold text-white">$0.00</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-white pt-3 border-t border-gray-800">
+          <span>Total</span>
+          <span id="summary-total" class="text-xl font-extrabold text-blue-400">$0.00</span>
+        </div>
+      </div>
+
+      <a
+        href="{% url 'checkout' %}"
+        class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 transition"
+      >
+        <span>Proceed to Checkout</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+    const CART_KEY = 'shopping_cart';
+
+    // បំប្លែងតម្លៃឱ្យទៅជាលេខសុទ្ធ ទោះជាប់សញ្ញា $ ឬក្បៀស , ក៏ដោយ
+    function cleanPrice(val) {
+        if (typeof val === 'number') return val;
+        if (!val) return 0;
+        const cleaned = String(val).replace(/[^0-9.-]+/g, '');
+        return parseFloat(cleaned) || 0;
+    }
+
+    function getCartItems() {
+        try {
+            return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveCartItems(items) {
+        localStorage.setItem(CART_KEY, JSON.stringify(items));
+        renderCart();
+    }
+
+    window.changeItemQty = function(index, delta) {
+        const items = getCartItems();
+        if (!items[index]) return;
+
+        items[index].qty = (parseInt(items[index].qty) || 1) + delta;
+        if (items[index].qty <= 0) {
+            items.splice(index, 1);
+        }
+        saveCartItems(items);
+    };
+
+    window.removeCartItem = function(index) {
+        const items = getCartItems();
+        items.splice(index, 1);
+        saveCartItems(items);
+    };
+
+    window.clearCart = function() {
+        localStorage.removeItem(CART_KEY);
+        renderCart();
+    };
+
+    function updateSummary(items) {
+        let totalQty = 0;
+        let subtotal = 0;
+
+        items.forEach(item => {
+            const price = cleanPrice(item.price);
+            const qty = parseInt(item.qty) || 1;
+            totalQty += qty;
+            subtotal += price * qty;
+        });
+
+        const tax = subtotal * 0.08;
+        const total = subtotal + tax;
+
+        const qtyEl = document.getElementById('summary-qty');
+        const subEl = document.getElementById('summary-subtotal');
+        const taxEl = document.getElementById('summary-tax');
+        const totalEl = document.getElementById('summary-total');
+
+        if (qtyEl) qtyEl.textContent = totalQty;
+        if (subEl) subEl.textContent = `$${subtotal.toFixed(2)}`;
+        if (taxEl) taxEl.textContent = `$${tax.toFixed(2)}`;
+        if (totalEl) totalEl.textContent = `$${total.toFixed(2)}`;
+    }
+
+    function renderCart() {
+        const items = getCartItems();
+        const listContainer = document.getElementById('cart-items-list');
+        if (!listContainer) return;
+
+        if (items.length === 0) {
+            listContainer.innerHTML = `
+                <div class="bg-gray-900 border border-gray-800 rounded-2xl p-12 text-center">
+                    <i class="fa-solid fa-cart-shopping text-4xl text-gray-600 mb-4"></i>
+                    <p class="text-gray-400 text-base mb-6">Your cart is currently empty.</p>
+                    <a href="{% url 'product' %}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-6 py-3 rounded-xl transition">
+                        Go to Products
+                    </a>
+                </div>
+            `;
+            updateSummary([]);
+            return;
+        }
+
+        listContainer.innerHTML = items.map((item, index) => {
+            const price = cleanPrice(item.price);
+            const qty = parseInt(item.qty) || 1;
+            const lineTotal = price * qty;
+            const imageHTML = item.img
+                ? `<img src="${item.img}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover bg-gray-800 flex-shrink-0">`
+                : `<div class="w-20 h-20 rounded-xl bg-gray-800 flex items-center justify-center text-xs text-gray-500 flex-shrink-0">No Image</div>`;
+
+            return `
+                <div class="bg-gray-900 border border-gray-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow">
+                    <div class="flex items-center gap-4">
+                        ${imageHTML}
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded">
+                                ${item.category || 'General'}
+                            </span>
+                            <h3 class="font-bold text-lg text-white mt-1">${item.name}</h3>
+                            <p class="text-sm font-semibold text-blue-400">$${price.toFixed(2)}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between sm:justify-end gap-4">
+                        <div class="inline-flex items-center bg-gray-800 border border-gray-700 rounded-lg">
+                            <button type="button" onclick="changeItemQty(${index}, -1)" class="px-3 py-1.5 text-gray-300 hover:text-white font-bold cursor-pointer">-</button>
+                            <span class="px-3 py-1.5 text-sm font-bold text-white">${qty}</span>
+                            <button type="button" onclick="changeItemQty(${index}, 1)" class="px-3 py-1.5 text-gray-300 hover:text-white font-bold cursor-pointer">+</button>
+                        </div>
+
+                        <span class="font-extrabold text-white min-w-[75px] text-right">$${lineTotal.toFixed(2)}</span>
+
+                        <button type="button" onclick="removeCartItem(${index})" class="text-gray-400 hover:text-red-400 p-2 transition cursor-pointer" title="Remove">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        updateSummary(items);
+    }
+
+    // ដំណើរការភ្លាមៗនៅពេល HTML ផ្នែកខាងលើត្រូវបានបង្កើតរួច
+    renderCart();
+})();
+</script>
+{% endblock %}

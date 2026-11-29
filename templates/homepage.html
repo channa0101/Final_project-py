@@ -1,0 +1,160 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>{% block title %} homepage {% endblock%}</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="{% static ' styles/index.css' %} " />
+  </head>
+  <body class="bg-[#0b0f1a] font-sans text-white">
+
+
+    {% include 'components/nav.html' %} 
+    {% include "components/nav-link.html" %}
+
+    <main>
+      {% block content %} 
+      {% include "components/home.html" %} 
+      {% endblock %}
+    </main>
+    {% include "components/footer.html" %}
+
+
+
+
+
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        renderCart();
+      });
+
+      function renderCart() {
+        const container = document.getElementById("cart-items-container");
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        if (cart.length === 0) {
+          container.innerHTML = `
+        <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-8 text-center text-gray-400">
+          Your cart is currently empty.
+        </div>
+      `;
+          updateSummary(0);
+          return;
+        }
+
+        let html = "";
+        let subtotal = 0;
+
+        cart.forEach((item, index) => {
+          let itemTotal = item.price * item.quantity;
+          subtotal += itemTotal;
+
+          html += `
+        <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-4 md:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-gradient-to-tr from-purple-900 via-blue-900 to-pink-800 rounded-lg border border-[#1f2937] flex items-center justify-center overflow-hidden shrink-0">
+                    <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <h3 class="font-semibold text-white text-base">${item.title}</h3>
+                    <p class="text-blue-400 text-sm font-medium">$${item.price.toLocaleString()}</p>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between w-full sm:w-auto gap-6">
+                <div class="flex items-center bg-[#1f2937] rounded-lg border border-gray-700/60">
+                    <button onclick="changeQuantity(${index}, -1)" class="px-3 py-1 text-gray-400 hover:text-white transition cursor-pointer">−</button>
+                    <span class="px-3 text-sm font-medium text-white">${item.quantity}</span>
+                    <button onclick="changeQuantity(${index}, 1)" class="px-3 py-1 text-gray-400 hover:text-white transition cursor-pointer">+</button>
+                </div>
+
+                <span class="font-bold text-lg text-white">$${itemTotal.toLocaleString()}</span>
+
+                <button onclick="deleteItem(${index})" class="text-gray-400 hover:text-red-400 transition cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+      `;
+        });
+
+        container.innerHTML = html;
+        updateSummary(subtotal);
+      }
+
+      function changeQuantity(index, delta) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart[index].quantity += delta;
+        if (cart[index].quantity <= 0) {
+          cart.splice(index, 1);
+        }
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+        updateNavBadge();
+      }
+
+      function deleteItem(index) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+        updateNavBadge();
+      }
+
+      function updateSummary(subtotal) {
+        const tax = subtotal * 0.08;
+        const grandTotal = subtotal + tax;
+
+        document.getElementById("subtotal").textContent =
+          `$${subtotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        document.getElementById("tax").textContent =
+          `$${tax.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        document.getElementById("grand-total").textContent =
+          `$${grandTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+
+      function updateNavBadge() {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const badge = document.getElementById("cart-count");
+        if (badge) badge.textContent = totalCount;
+      }
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const addToCartBtns = document.querySelectorAll(".add-to-cart-btn");
+        const cartCountBadge = document.getElementById("cart-count");
+
+        let cartCount = 0;
+
+        addToCartBtns.forEach((button) => {
+          button.addEventListener("click", function (e) {
+            e.preventDefault(); 
+
+            cartCount++; 
+            cartCountBadge.textContent = cartCount; 
+
+            cartCountBadge.classList.add("scale-125");
+            setTimeout(() => {
+              cartCountBadge.classList.remove("scale-125");
+            }, 200);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+{% extends 'homepage.html' %}
+
+{% block title %}
+    Product Page
+{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 mb-12">
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <h1 class="text-3xl font-extrabold text-white">All Products</h1>
+    <a href="{% url 'cart' %}" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span>View Cart</span>
+      <span id="cart-badge" class="bg-white text-blue-700 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    {% for item in products %}
+    <div class="group relative flex flex-col justify-between rounded-2xl p-3 bg-gray-900 transform transition-all hover:-translate-y-1 duration-300 shadow-lg border border-gray-800">
+      
+      <!-- Top Counter Badge -->
+      <span class="absolute top-5 right-5 z-10 bg-gray-800/90 text-gray-200 text-xs px-2.5 py-1 rounded-md font-bold">
+        {{ forloop.counter|stringformat:"03d" }}
+      </span>
+
+      <div>
+        <!-- Product Image -->
+        {% if item.imag %}
+          <img class="w-full h-48 rounded-xl object-cover" src="{{ item.imag.url }}" alt="{{ item.name }}" />
+        {% else %}
+          <div class="w-full h-48 rounded-xl bg-gray-800 flex items-center justify-center text-gray-500 text-sm">
+            No Image
+          </div>
+        {% endif %}
+
+        <!-- Product Category Badge -->
+        <div class="px-2 pt-4">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2.5 py-0.5 rounded-md">
+            {{ item.category|default:"General" }}
+          </span>
+        </div>
+
+        <!-- Product Name & Description -->
+        <h3 class="font-extrabold text-xl px-2 pt-2 text-white line-clamp-1">{{ item.name }}</h3>
+        <p class="px-2 py-2 text-sm text-gray-300 line-clamp-2">{{ item.des }}</p>
+      </div>
+
+      <div>
+        <hr class="mx-2 my-2 border-gray-700" />
+        <div class="my-2 mx-2 flex justify-between items-center">
+          <span class="text-xl font-bold text-blue-400">$ {{ item.price|floatformat:2 }}</span>
+          
+          <button
+            type="button"
+            class="add-to-cart-btn bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 text-lg rounded-lg flex justify-center items-center transition cursor-pointer"
+            data-id="{{ item.pk|default:forloop.counter }}"
+            data-name="{{ item.name|escape }}"
+            data-category="{{ item.category|default:'General'|escape }}"
+            data-price="{{ item.price }}"
+            data-img="{% if item.imag %}{{ item.imag.url }}{% endif %}"
+          >
+            <i class="fa-solid fa-cart-plus"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+    {% empty %}
+      <p class="text-gray-400 col-span-full text-center py-10">No products available right now.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+function updateCartBadge() {
+    const cart = JSON.parse(localStorage.getItem('shopping_cart')) || [];
+    const totalQty = cart.reduce((sum, item) => sum + (parseInt(item.qty) || 0), 0);
+    const badge = document.getElementById('cart-badge');
+    if (badge) {
+        badge.textContent = totalQty;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    updateCartBadge();
+
+    const addButtons = document.querySelectorAll('.add-to-cart-btn');
+
+    addButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const id = button.getAttribute('data-id');
+            const name = button.getAttribute('data-name');
+            const category = button.getAttribute('data-category');
+            const price = parseFloat(button.getAttribute('data-price')) || 0;
+            const img = button.getAttribute('data-img');
+
+            let cart = JSON.parse(localStorage.getItem('shopping_cart')) || [];
+
+            const existingItem = cart.find(item => String(item.id) === String(id));
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ id, name, category, price, img, qty: 1 });
+            }
+
+            localStorage.setItem('shopping_cart', JSON.stringify(cart));
+            updateCartBadge();
+
+            // Button visual feedback
+            const originalHTML = button.innerHTML;
+            button.innerHTML = '<i class="fa-solid fa-check"></i>';
+            button.classList.replace('bg-blue-600', 'bg-green-600');
+
+            setTimeout(() => {
+                button.innerHTML = originalHTML;
+                button.classList.replace('bg-green-600', 'bg-blue-600');
+            }, 800);
+        });
+    });
+});
+</script>
+{% endblock content %}

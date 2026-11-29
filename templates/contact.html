@@ -1,0 +1,168 @@
+{% extends 'homepage.html'%}
+
+{% block title %}
+    Contact
+{% endblock %}
+
+{% block content %}
+    <div class="min-h-screen bg-[#070b14] text-slate-100 py-14 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Page Heading -->
+    <h1 class="text-3xl font-extrabold tracking-tight text-white mb-8">
+      Contact Us
+    </h1>
+
+    <!-- 2-Column Grid Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Column: Send Us a Message Form (6 cols) -->
+      <div class="lg:col-span-6 bg-[#0f1623] border border-slate-800/80 rounded-2xl p-6 sm:p-8 shadow-lg">
+        <h2 class="text-lg font-bold text-white mb-6">
+          Send Us a Message
+        </h2>
+
+        <!-- Optional Django Success Message Alert -->
+        {% if messages %}
+          {% for message in messages %}
+          <div class="mb-5 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
+            {{ message }}
+          </div>
+          {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'contact' %}" id="contact-form" class="space-y-5">
+          {% csrf_token %}
+
+          <!-- Your Name -->
+          <div>
+            <label for="name" class="block text-xs font-medium text-slate-400 mb-2">
+              Your Name
+            </label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              placeholder="Your Name" 
+              required
+              class="w-full bg-[#1e2736] border border-slate-700/70 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 transition"
+            >
+          </div>
+
+          <!-- Email Address -->
+          <div>
+            <label for="email" class="block text-xs font-medium text-slate-400 mb-2">
+              Email Address
+            </label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              placeholder="Your Address" 
+              required
+              class="w-full bg-[#1e2736] border border-slate-700/70 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 transition"
+            >
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label for="message" class="block text-xs font-medium text-slate-400 mb-2">
+              Message
+            </label>
+            <textarea 
+              id="message" 
+              name="message" 
+              rows="4" 
+              placeholder="Ask about laptop customization or order status..." 
+              required
+              class="w-full bg-[#1e2736] border border-slate-700/70 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 transition resize-y"
+            ></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button 
+            type="submit" 
+            id="contact-submit-btn"
+            class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm py-3.5 px-4 rounded-xl transition shadow-lg shadow-blue-600/25 cursor-pointer"
+          >
+            Submit
+          </button>
+        </form>
+      </div>
+
+      <!-- Right Column: Store Headquarters & Map Card (6 cols) -->
+      <div class="lg:col-span-6 space-y-6">
+
+        <!-- Store Headquarters Card -->
+        <div class="bg-[#0f1623] border border-slate-800/80 rounded-2xl p-6 sm:p-8 shadow-lg">
+          <h2 class="text-lg font-bold text-white mb-5">
+            Store Headquarters
+          </h2>
+
+          <ul class="space-y-4 text-sm text-slate-300">
+            <!-- Address -->
+            <li class="flex items-center gap-3.5">
+              <span class="text-blue-500 flex-shrink-0">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                </svg>
+              </span>
+              <span>Rathanak, Rothanak, Battamabang</span>
+            </li>
+
+            <!-- Email -->
+            <li class="flex items-center gap-3.5">
+              <span class="text-blue-500 flex-shrink-0">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                </svg>
+              </span>
+              <a href="mailto:support@techstore.com" class="hover:text-white transition">
+                support@CPstore.com
+              </a>
+            </li>
+
+            <!-- Phone -->
+            <li class="flex items-center gap-3.5">
+              <span class="text-blue-500 flex-shrink-0">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                </svg>
+              </span>
+              <a href="tel:+18005558324" class="hover:text-white transition">
+                016275514
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Flagship Map Preview Card -->
+        <div class="relative rounded-2xl overflow-hidden border border-slate-800/80 h-56 bg-[#141a24] flex items-center justify-center shadow-lg">
+          <!-- World Map Background Image -->
+          <img 
+            src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=80" 
+            alt="Silicon Valley Location Map" 
+            class="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-luminosity"
+          >
+          <div class="absolute inset-0 bg-gradient-to-t from-[#070b14]/60 via-transparent to-[#070b14]/30"></div>
+
+          <!-- Center Location Pin Badge -->
+          <div class="relative z-10 bg-[#121826]/95 border border-slate-700/80 backdrop-blur-md px-6 py-4 rounded-xl text-center shadow-2xl">
+            <div class="flex justify-center mb-1.5 text-rose-500">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <p class="text-xs font-bold text-white tracking-wide">
+              Silicon Valley TechStore Flagship
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
