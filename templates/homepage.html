@@ -18,22 +18,12 @@
     <link rel="stylesheet" href="{% static ' styles/index.css' %} " />
   </head>
   <body class="bg-[#0b0f1a] font-sans text-white">
-
-
-    {% include 'components/nav.html' %} 
-    {% include "components/nav-link.html" %}
+    {% include 'components/nav.html' %} {% include 'components/nav-link.html' %}
 
     <main>
-      {% block content %} 
-      {% include "components/home.html" %} 
-      {% endblock %}
+      {% block content %} {% include "components/home.html" %} {% endblock %}
     </main>
     {% include "components/footer.html" %}
-
-
-
-
-
 
     <script>
       document.addEventListener("DOMContentLoaded", function () {
@@ -143,10 +133,10 @@
 
         addToCartBtns.forEach((button) => {
           button.addEventListener("click", function (e) {
-            e.preventDefault(); 
+            e.preventDefault();
 
-            cartCount++; 
-            cartCountBadge.textContent = cartCount; 
+            cartCount++;
+            cartCountBadge.textContent = cartCount;
 
             cartCountBadge.classList.add("scale-125");
             setTimeout(() => {
